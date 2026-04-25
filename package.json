@@ -20,11 +20,13 @@
 		"url": "git+https://github.com/chrisdoc/hevy-mcp.git"
 	},
 	"bin": {
+		"hevy-export": "dist/hevy-export.mjs",
 		"hevy-mcp": "dist/cli.mjs"
 	},
 	"files": [
 		"dist",
-		"README.md"
+		"README.md",
+		"README-CLI.md"
 	],
 	"type": "module",
 	"main": "dist/index.mjs",
@@ -41,6 +43,7 @@
 		"build": "tsdown",
 		"build:client": "kubb generate",
 		"start": "node --env-file .env dist/cli.mjs",
+		"hevy-export": "node --env-file .env dist/hevy-export.mjs",
 		"dev": "tsx watch --env-file .env --clear-screen=false src/cli.ts",
 		"check": "oxlint . --type-aware --type-check && oxfmt . --check",
 		"check:fix": "oxlint . --type-aware --type-check && oxfmt . --write",

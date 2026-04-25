@@ -39,13 +39,15 @@ export function parseConfig(
 	};
 }
 
+/** Same text for MCP, `hevy-export`, and docs. */
+export const HEVY_API_KEY_REQUIRED_MESSAGE =
+	"Hevy API key is required. Provide it via the HEVY_API_KEY environment variable or the --hevy-api-key=YOUR_KEY command argument.";
+
 export function assertApiKey(
 	apiKey: string | undefined,
 ): asserts apiKey is string {
 	if (!apiKey) {
-		console.error(
-			"Hevy API key is required. Provide it via the HEVY_API_KEY environment variable or the --hevy-api-key=YOUR_KEY command argument.",
-		);
+		console.error(HEVY_API_KEY_REQUIRED_MESSAGE);
 		process.exit(1);
 	}
 }

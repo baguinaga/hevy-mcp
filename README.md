@@ -7,10 +7,15 @@
 
 A Model Context Protocol (MCP) server implementation that interfaces with the [Hevy fitness tracking app](https://www.hevyapp.com/) and its [API](https://api.hevyapp.com/docs/). This server enables AI assistants like **Claude Desktop** and **Cursor** to access and manage workout data, routines, and exercise templates through the Hevy API (requires PRO subscription).
 
+## This fork
+
+This repository is a **fork** of [chrisdoc/hevy-mcp](https://github.com/chrisdoc/hevy-mcp). Upstream remains the MCP server; this fork **adds** a separate command-line tool, `hevy-export`, that exports workouts (and optional body weight) to token-oriented JSON for LLM workflows. That tool is documented in **[README-CLI.md](README-CLI.md)** (usage, flags, output shape).
+
 ---
 
 ## 📋 Table of Contents
 
+- [This fork](#this-fork)
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [Prerequisites](#prerequisites)
@@ -26,6 +31,7 @@ A Model Context Protocol (MCP) server implementation that interfaces with the [H
 
 ## 🚀 Features
 
+- **Export CLI** (`hevy-export`): JSON export of workouts (and optional biometrics) for LLM-ready files. See [README-CLI.md](README-CLI.md).
 - **Workout Management**: Fetch, create, and update workouts.
 - **Routine Management**: Access and manage workout routines.
 - **Exercise Templates**: Browse available exercise templates with in-memory caching.
