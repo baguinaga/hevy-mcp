@@ -34,7 +34,12 @@ if (
 }
 
 export default defineConfig({
-	entry: ["src/index.ts", "src/cli.ts", "src/hevy-export.ts"],
+	entry: [
+		"src/index.ts",
+		"src/cli.ts",
+		"src/hevy-export.ts",
+		"src/hevy-routine-post.ts",
+	],
 	format: ["esm"],
 	target: "esnext",
 	define: {

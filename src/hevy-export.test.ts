@@ -72,11 +72,9 @@ describe("hevy-export runExport", () => {
 
 	it("prefers --hevy-api-key= over HEVY_API_KEY", async () => {
 		dir = mkdtempSync(join(tmpdir(), "hevy-export-key-"));
-		const create = vi
-			.fn()
-			.mockReturnValue({
-				getWorkouts: vi.fn().mockResolvedValue({ workouts: [] }),
-			});
+		const create = vi.fn().mockReturnValue({
+			getWorkouts: vi.fn().mockResolvedValue({ workouts: [] }),
+		});
 		const code = await runExport({
 			argv: [
 				"node",
@@ -98,11 +96,9 @@ describe("hevy-export runExport", () => {
 
 	it("accepts HEVY_API_KEY when no CLI key is present", async () => {
 		dir = mkdtempSync(join(tmpdir(), "hevy-export-key2-"));
-		const create = vi
-			.fn()
-			.mockReturnValue({
-				getWorkouts: vi.fn().mockResolvedValue({ workouts: [] }),
-			});
+		const create = vi.fn().mockReturnValue({
+			getWorkouts: vi.fn().mockResolvedValue({ workouts: [] }),
+		});
 		const code = await runExport({
 			argv: [
 				"node",

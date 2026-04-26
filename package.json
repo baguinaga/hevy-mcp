@@ -21,7 +21,8 @@
 	},
 	"bin": {
 		"hevy-export": "dist/hevy-export.mjs",
-		"hevy-mcp": "dist/cli.mjs"
+		"hevy-mcp": "dist/cli.mjs",
+		"hevy-routine-post": "dist/hevy-routine-post.mjs"
 	},
 	"files": [
 		"dist",
@@ -44,6 +45,7 @@
 		"build:client": "kubb generate",
 		"start": "node --env-file .env dist/cli.mjs",
 		"hevy-export": "node --env-file .env dist/hevy-export.mjs",
+		"hevy-routine-post": "node --env-file .env dist/hevy-routine-post.mjs",
 		"dev": "tsx watch --env-file .env --clear-screen=false src/cli.ts",
 		"check": "oxlint . --type-aware --type-check && oxfmt . --check",
 		"check:fix": "oxlint . --type-aware --type-check && oxfmt . --write",

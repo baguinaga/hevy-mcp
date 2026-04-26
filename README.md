@@ -9,7 +9,7 @@ A Model Context Protocol (MCP) server implementation that interfaces with the [H
 
 ## This fork
 
-This repository is a **fork** of [chrisdoc/hevy-mcp](https://github.com/chrisdoc/hevy-mcp). Upstream remains the MCP server; this fork **adds** a separate command-line tool, `hevy-export`, that exports workouts (and optional body weight) to token-oriented JSON for LLM workflows. That tool is documented in **[README-CLI.md](README-CLI.md)** (usage, flags, output shape).
+This repository is a **fork** of [chrisdoc/hevy-mcp](https://github.com/chrisdoc/hevy-mcp). Upstream remains the MCP server; this fork **adds** separate CLIs: **`hevy-export`** (workouts and optional body weight to JSON) and **`hevy-routine-post`** (create a routine from a JSON file, including `folderName` / `exerciseTitle` resolution). See **[README-CLI.md](README-CLI.md)** for usage and flags.
 
 ---
 
@@ -32,6 +32,7 @@ This repository is a **fork** of [chrisdoc/hevy-mcp](https://github.com/chrisdoc
 ## 🚀 Features
 
 - **Export CLI** (`hevy-export`): JSON export of workouts (and optional biometrics) for LLM-ready files. See [README-CLI.md](README-CLI.md).
+- **Routine post CLI** (`hevy-routine-post`): POST a routine from JSON (folder and exercise titles resolved via the API). See [README-CLI.md](README-CLI.md#hevy-routine-post-cli).
 - **Workout Management**: Fetch, create, and update workouts.
 - **Routine Management**: Access and manage workout routines.
 - **Exercise Templates**: Browse available exercise templates with in-memory caching.

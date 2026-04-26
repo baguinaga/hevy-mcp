@@ -4,16 +4,15 @@ import { z } from "zod";
 import type {
 	GetV1Routines200,
 	GetV1RoutinesRoutineid200,
-	PostRoutinesRequestExercise,
-	PostRoutinesRequestSet,
-	PostRoutinesRequestSetTypeEnumKey,
 	PostV1Routines201,
 	PutRoutinesRequestExercise,
-	PutRoutinesRequestSet,
-	PutRoutinesRequestSetTypeEnumKey,
 	PutV1RoutinesRoutineid200,
 	Routine,
 } from "../generated/client/types/index.js";
+import {
+	mapExerciseInputToPostRoutinesRequestExercise,
+	repRangeDisplayWarningText,
+} from "../routinePostPayload.js";
 import { withErrorHandling } from "../utils/error-handler.js";
 import { formatRoutine } from "../utils/formatters.js";
 import { parseJsonArray } from "../utils/json-parser.js";
@@ -72,58 +71,6 @@ const zOptionalRepRange = z.preprocess(
 		})
 		.optional(),
 );
-
-function buildRepRange(repRange?: {
-	start?: number | null;
-	end?: number | null;
-}): { start?: number; end?: number } | null {
-	if (!repRange) {
-		return null;
-	}
-
-	const start = repRange.start ?? undefined;
-	const end = repRange.end ?? undefined;
-	if (start === undefined && end === undefined) {
-		return null;
-	}
-
-	return { start, end };
-}
-
-/**
- * Returns a fixed rep count when `repRange` is a fixed range (start and end are
- * both non-null and equal). Otherwise returns null.
- */
-function getFixedRepsFromRepRange(
-	repRange:
-		| {
-				start?: number | null;
-				end?: number | null;
-		  }
-		| null
-		| undefined,
-): number | null {
-	if (!repRange) {
-		return null;
-	}
-
-	const start = repRange.start ?? null;
-	const end = repRange.end ?? null;
-	if (start === null || end === null) {
-		return null;
-	}
-	if (start !== end) {
-		return null;
-	}
-
-	return start;
-}
-
-const repRangeDisplayWarningText =
-	"Note: Hevy's public API stores rep ranges (rep_range), but the Hevy apps may " +
-	"not display them because they rely on an internal-only exercise field " +
-	"(input_modifier). See https://github.com/chrisdoc/hevy-mcp/issues/261 for " +
-	"details/workarounds.";
 
 /**
  * Register all routine-related tools with the MCP server
@@ -249,39 +196,18 @@ export function registerRoutineTools(
 					title,
 					folder_id: folderId ?? null,
 					notes: notes ?? "",
-					exercises: exercises.map((exercise): PostRoutinesRequestExercise => {
-						const sets = exercise.sets.map((set): PostRoutinesRequestSet => {
-							const repRange = buildRepRange(set.repRange);
-							const fixedReps = getFixedRepsFromRepRange(repRange);
-							const reps = typeof set.reps === "number" ? set.reps : fixedReps;
-							return {
-								type: set.type as PostRoutinesRequestSetTypeEnumKey,
-								weight_kg: set.weight ?? set.weightKg ?? null,
-								reps: reps ?? null,
-								distance_meters: set.distance ?? set.distanceMeters ?? null,
-								duration_seconds: set.duration ?? set.durationSeconds ?? null,
-								custom_metric: set.customMetric ?? null,
-								rep_range: repRange,
-							};
+					exercises: exercises.map((exercise) => {
+						const mapped = mapExerciseInputToPostRoutinesRequestExercise({
+							exerciseTemplateId: exercise.exerciseTemplateId,
+							supersetId: exercise.supersetId,
+							restSeconds: exercise.restSeconds,
+							notes: exercise.notes,
+							sets: exercise.sets,
 						});
-
-						if (
-							sets.some(
-								(set) =>
-									set.rep_range != null &&
-									getFixedRepsFromRepRange(set.rep_range) === null,
-							)
-						) {
+						if (mapped.usesNonDisplayRepRange) {
 							usesRepRanges = true;
 						}
-
-						return {
-							exercise_template_id: exercise.exerciseTemplateId,
-							superset_id: exercise.supersetId ?? null,
-							rest_seconds: exercise.restSeconds ?? null,
-							notes: exercise.notes ?? null,
-							sets,
-						};
+						return mapped.body;
 					}),
 				},
 			});
@@ -363,39 +289,17 @@ export function registerRoutineTools(
 						title,
 						notes: notes ?? null,
 						exercises: exercises.map((exercise): PutRoutinesRequestExercise => {
-							const sets = exercise.sets.map((set): PutRoutinesRequestSet => {
-								const repRange = buildRepRange(set.repRange);
-								const fixedReps = getFixedRepsFromRepRange(repRange);
-								const reps =
-									typeof set.reps === "number" ? set.reps : fixedReps;
-								return {
-									type: set.type as PutRoutinesRequestSetTypeEnumKey,
-									weight_kg: set.weight ?? set.weightKg ?? null,
-									reps: reps ?? null,
-									distance_meters: set.distance ?? set.distanceMeters ?? null,
-									duration_seconds: set.duration ?? set.durationSeconds ?? null,
-									custom_metric: set.customMetric ?? null,
-									rep_range: repRange,
-								};
+							const mapped = mapExerciseInputToPostRoutinesRequestExercise({
+								exerciseTemplateId: exercise.exerciseTemplateId,
+								supersetId: exercise.supersetId,
+								restSeconds: exercise.restSeconds,
+								notes: exercise.notes,
+								sets: exercise.sets,
 							});
-
-							if (
-								sets.some(
-									(set) =>
-										set.rep_range != null &&
-										getFixedRepsFromRepRange(set.rep_range) === null,
-								)
-							) {
+							if (mapped.usesNonDisplayRepRange) {
 								usesRepRanges = true;
 							}
-
-							return {
-								exercise_template_id: exercise.exerciseTemplateId,
-								superset_id: exercise.supersetId ?? null,
-								rest_seconds: exercise.restSeconds ?? null,
-								notes: exercise.notes ?? null,
-								sets,
-							};
+							return mapped.body as PutRoutinesRequestExercise;
 						}),
 					},
 				},

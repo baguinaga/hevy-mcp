@@ -91,3 +91,29 @@ Set `HEVY_EXPORT_TZ=UTC` in CI for reproducible output.
 
 - `null` values are omitted. Missing fields should be treated as absent.
 - `biometrics` is only present when `--with-bodyweight` is passed. Entries are not limited to the workout date range.
+
+---
+
+# hevy-routine-post CLI
+
+Creates a **routine** in Hevy (`POST /v1/routines`) from a JSON file (same field conventions as the MCP `create-routine` tool: weights in **kg**).
+
+## Authentication
+
+Same as `hevy-export`: `HEVY_API_KEY` or `--hevy-api-key=KEY`.
+
+## Usage
+
+```bash
+npm run hevy-routine-post -- path/to/routine.json
+npm run hevy-routine-post -- --dry-run path/to/routine.json
+node --env-file .env dist/hevy-routine-post.mjs --help
+```
+
+## JSON fields
+
+- `title` (required), `notes` (optional).
+- `folderId`: numeric id, or `null` for the default “My Routines” folder. If omitted, you can set **`folderName`** (exact string); the CLI lists folders and picks a match (if several share a title, the **newest** by `created_at` wins).
+- `exercises[]`: each entry needs `sets[]` (same shape as MCP `create-routine`) and **either** `exerciseTemplateId` **or** `exerciseTitle` (exact Hevy template title, including custom exercises).
+
+Use `--dry-run` to print the resolved API body without calling Hevy.
